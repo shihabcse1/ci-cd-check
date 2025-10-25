@@ -1,0 +1,19 @@
+name: Github Actions CICD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  read_hello_file: # job name
+    runs-on: ubuntu-latest
+    steps:
+      - name: Git Clone #step name
+        uses: actions/checkout@v2
+
+      - name: Read hello.txt # any step name
+        run: cat hello.txt
